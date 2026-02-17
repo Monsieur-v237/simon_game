@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Controller</title>
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="controller.css">
+</head>
+
+<script src="/env.js"></script>
+<body>
+    <div class="container">
+        <!-- Title Section -->
+        <header class="title-section">
+            <h1 id="controller-title">Web-Controller <span id="controller-id">Loading...</span></h1>
+        </header>
+
+        <!-- Instructions -->
+        <div class="instructions-card">
+            <p>Please press the green button to set your player status in the lobby to "READY". With the red button you can set your status back to "not ready".</p>
+        </div>
+
+        <!-- Game Status and Player List Side by Side -->
+        <div class="side-by-side-container">
+            <!-- Game Status Section -->
+            <div class="game-status-card">
+                <h2>Game Status</h2>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <label>Current Round</label>
+                        <span id="current-round">0</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Current Move Time</label>
+                        <span id="current-move-time">0:00</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Total Move Time</label>
+                        <span id="total-move-time">0:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player List Card -->
+            <div class="player-list-card">
+                <h2>Players</h2>
+                <div id="player-list" class="player-list">
+                    <!-- Players will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Buttons Card -->
+        <div class="game-buttons-card">
+            <h2>Game Controls</h2>
+            <div class="buttons-grid">
+                <button id="green-btn" class="game-button green" data-action="ready">
+                    <span>GREEN</span>
+                </button>
+                <button id="red-btn" class="game-button red" data-action="not-ready">
+                    <span>RED</span>
+                </button>
+                <button id="yellow-btn" class="game-button yellow" data-action="yellow">
+                    <span>YELLOW</span>
+                </button>
+                <button id="blue-btn" class="game-button blue" data-action="blue">
+                    <span>BLUE</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="controller.js"></script>
+</body>
+</html>

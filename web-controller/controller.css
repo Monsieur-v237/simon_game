@@ -1,0 +1,327 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: 
+        radial-gradient(circle at 25% 25%, #2a2a2a 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, #1a1a1a 0%, transparent 50%);
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Title Section */
+.title-section {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#controller-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #4CAF50, #2196F3, #FFEB3B, #F44336);
+    background-size: 300% 300%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Side by side container */
+.side-by-side-container {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Cards */
+.instructions-card,
+.game-status-card,
+.player-list-card,
+.game-buttons-card {
+    background-color: #1E1E1E;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.side-by-side-container .game-status-card,
+.side-by-side-container .player-list-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.side-by-side-container .game-status-card .status-grid,
+.side-by-side-container .player-list-card .player-list {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.instructions-card:hover,
+.game-status-card:hover,
+.player-list-card:hover,
+.game-buttons-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.instructions-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cccccc;
+    text-align: center;
+}
+
+/* Game Status */
+.game-status-card h2,
+.player-list-card h2,
+.game-buttons-card h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #4CAF50;
+    text-align: center;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.status-item {
+    text-align: center;
+    background-color: #2a2a2a;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid #444;
+}
+
+.status-item label {
+    display: block;
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 5px;
+    font-weight: 400;
+}
+
+.status-item span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Player List */
+.player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-item {
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-item.active {
+    border-color: #4CAF50;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+.player-item.eliminated {
+    color: #888;
+    opacity: 0.6;
+    background-color: #1a1a1a;
+}
+
+.player-name {
+    font-weight: 600;
+}
+
+.player-status {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background-color: #333;
+    color: #ccc;
+}
+
+.player-status.ready {
+    background-color: #4CAF50;
+    color: #ffffff;
+}
+
+.player-status.playing {
+    background-color: #2196F3;
+    color: #ffffff;
+}
+
+/* Game Buttons */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.game-button {
+    width: 140px;
+    height: 140px;
+    border-radius: 15px;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+    justify-self: center;
+}
+
+.game-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+.game-button:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+.game-button:hover {
+    transform: scale(1.05);
+    z-index: 1;
+    position: relative;
+}
+
+.game-button:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+.game-button.green {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+}
+
+.game-button.red {
+    background: linear-gradient(135deg, #F44336, #e53935);
+}
+
+.game-button.yellow {
+    background: linear-gradient(135deg, #FFEB3B, #fdd835);
+    color: #333;
+}
+
+.game-button.blue {
+    background: linear-gradient(135deg, #2196F3, #1976d2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        gap: 15px;
+    }
+
+    #controller-title {
+        font-size: 2rem;
+    }
+
+    .side-by-side-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .status-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .game-button {
+        width: 110px;
+        height: 110px;
+        font-size: 0.95rem;
+    }
+
+    .buttons-grid {
+        gap: 0;
+        grid-template-columns: 110px 110px;
+        width: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    #controller-title {
+        font-size: 1.5rem;
+    }
+
+    .game-button {
+        width: 90px;
+        height: 90px;
+        font-size: 0.85rem;
+    }
+
+    .buttons-grid {
+        grid-template-columns: 90px 90px;
+        width: 180px;
+    }
+
+    .instructions-card,
+    .game-status-card,
+    .player-list-card,
+    .game-buttons-card {
+        padding: 15px;
+    }
+}
+
+/* Pulse animation for active elements */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+.player-item.active {
+    animation: pulse 2s infinite;
+}

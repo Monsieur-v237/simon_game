@@ -1,0 +1,363 @@
+openapi: 3.0.0
+info:
+  title: Simon Game API
+  version: 1.0.0
+  description: API for the Simon Game
+servers:
+  - url: http://localhost:8080
+    description: Local server
+
+paths:
+  /api/auth/register:
+    post:
+      summary: Register a new user
+      description: |
+        Creates a new user account with username, email, and password.
+        The password is hashed using BCrypt before storage.
+        Username and email must be unique in the system.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - email
+                - password
+              properties:
+                username:
+                  type: string
+                  description: Unique username for the new account
+                  minLength: 1
+                  example: "johndoe"
+                email:
+                  type: string
+                  format: email
+                  description: Valid email address for the new account
+                  example: "john.doe@example.com"
+                password:
+                  type: string
+                  description: Password for the new account
+                  minLength: 1
+                  example: "securePassword123"
+            example:
+              username: "johndoe"
+              email: "john.doe@example.com"
+              password: "securePassword123"
+      responses:
+        '201':
+          description: User successfully registered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: Registration status
+                    example: "registered"
+              example:
+                status: "registered"
+        '400':
+          description: Bad request - Invalid input or validation error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Error message describing the validation failure
+                    example: "Invalid username or password"
+              examples:
+                invalid_credentials:
+                  summary: Invalid username or password
+                  value:
+                    error: "Invalid username or password"
+                missing_fields:
+                  summary: Missing required fields
+                  value:
+                    error: "Missing required fields"
+                duplicate_username:
+                  summary: Username already exists
+                  value:
+                    error: "Duplicate entry for key 'username'"
+                duplicate_email:
+                  summary: Email already exists
+                  value:
+                    error: "Duplicate entry for key 'email'"
+                invalid_email:
+                  summary: Invalid email format
+                  value:
+                    error: "Invalid email format"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Internal server error"
+              example:
+                error: "Internal server error"
+
+  /api/games/addPlayer:
+    post:
+      summary: Add player to game
+      description: |
+        Authenticates a user and adds them to an existing pending game, or creates a new game if no pending game exists.
+        The player is automatically joined to the game lobby with a controller ID for game interaction.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+                - controllerId
+              properties:
+                username:
+                  type: string
+                  description: Username for authentication
+                  example: "testuser"
+                password:
+                  type: string
+                  description: Password for authentication
+                  example: "password123"
+                controllerId:
+                  type: string
+                  description: Unique controller ID for this player session
+                  example: "abc123def"
+            example:
+              username: "testuser"
+              password: "password123"
+              controllerId: "abc123def"
+      responses:
+        '201':
+          description: Player successfully added to game
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string
+                    description: JWT access token for authenticated requests
+                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                  refreshToken:
+                    type: string
+                    description: JWT refresh token for token renewal
+                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                  userId:
+                    type: string
+                    description: Unique user identifier
+                    example: "test-user-id"
+                  username:
+                    type: string
+                    description: Username of the authenticated user
+                    example: "testuser"
+                  gameId:
+                    type: string
+                    description: ID of the game the player joined or was created
+                    example: "a1b2c3d4-5678-90ab-cdef-1234567890ab"
+                  controllerId:
+                    type: string
+                    description: Controller ID assigned to this player
+                    example: "abc123def"
+                  playerOrder:
+                    type: integer
+                    description: Order/position of the player in the game
+                    example: 1
+                  status:
+                    type: string
+                    description: Current status of the player in the game
+                    enum: ["NOT_READY", "READY", "PLAYING"]
+                    example: "NOT_READY"
+                  isEliminated:
+                    type: boolean
+                    description: Whether the player has been eliminated
+                    example: false
+              example:
+                accessToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                refreshToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                userId: "test-user-id"
+                username: "testuser"
+                gameId: "a1b2c3d4-5678-90ab-cdef-1234567890ab"
+                controllerId: "abc123def"
+                playerOrder: 1
+                status: "NOT_READY"
+                isEliminated: false
+        '400':
+          description: Bad request - Missing required fields
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Missing required fields: username, password or controllerId"
+              example:
+                error: "Missing required fields: username, password or controllerId"
+        '401':
+          description: Unauthorized - Invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errorMsg:
+                    type: string
+                    example: "Invalid identifier or password"
+              example:
+                errorMsg: "Invalid identifier or password"
+        '404':
+          description: Not found - User does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errorMsg:
+                    type: string
+                    example: "User not found"
+              example:
+                errorMsg: "User not found"
+        '409':
+          description: Conflict - Player already in game
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errorMsg:
+                    type: string
+                    example: "Player username with ID: user-id is already in game: game-id"
+              example:
+                errorMsg: "Player testuser with ID: test-user-id is already in game: a1b2c3d4-5678-90ab-cdef-1234567890ab"
+        '429':
+          description: Too Many Requests - Duplicate request in progress
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Request already in progress"
+              example:
+                error: "Request already in progress"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errorMsg:
+                    type: string
+                    example: "Internal server error"
+              example:
+                errorMsg: "Internal server error"
+
+  /api/games/{gameId}/start:
+    post:
+      summary: Start a game
+      description: |
+        Starts a pending game by changing its status to IN_PROGRESS and generating the first color sequence.
+        All players in the game must have a status of "READY" before the game can be started.
+        Upon successful start, the game publishes events for game start and the first color sequence.
+      parameters:
+        - name: gameId
+          in: path
+          required: true
+          description: Unique identifier of the game to start
+          schema:
+            type: string
+            format: uuid
+            example: "a1b2c3d4-5678-90ab-cdef-1234567890ab"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Empty object - no specific body content required
+            example: {}
+      responses:
+        '200':
+          description: Game successfully started
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Success message
+                    example: "Game started successfully"
+                  gameId:
+                    type: string
+                    description: ID of the started game
+                    example: "a1b2c3d4-5678-90ab-cdef-1234567890ab"
+                  status:
+                    type: string
+                    description: New status of the game
+                    enum: ["IN_PROGRESS"]
+                    example: "IN_PROGRESS"
+              example:
+                message: "Game started successfully"
+                gameId: "a1b2c3d4-5678-90ab-cdef-1234567890ab"
+                status: "IN_PROGRESS"
+        '400':
+          description: Bad request - Missing gameId parameter or not all players are ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errorMsg:
+                    type: string
+                    example: "Missing parameter: gameId"
+        '404':
+          description: Not found - Game does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errorMsg:
+                    type: string
+                    example: "Game not found with id: a1b2c3d4-5678-90ab-cdef-1234567890ab"
+              example:
+                errorMsg: "Game not found with id: a1b2c3d4-5678-90ab-cdef-1234567890ab"
+        '409':
+          description: Conflict - Game cannot be started
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errorMsg:
+                    type: string
+                    example: "Game is already in progress or finished"
+              example:
+                errorMsg: "Game is already in progress or finished"
+
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errorMsg:
+                    type: string
+                    example: "Internal server error"
+              example:
+                errorMsg: "Internal server error"

@@ -1,0 +1,95 @@
+### Test endpoints for the Java backend application
+
+### User Registration
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "email": "user@gmail.com",
+    "password": "testpassword"
+}
+
+### User Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "identifier": "Muster",
+  "password": "password"
+}
+
+### Create a new game
+POST http://localhost:8080/api/games
+Content-Type: application/json
+
+{
+  "hostId": "d5d780aa-3567-11f0-9b5f-3e494fcdd9c9",
+  "type": "MULTIPLAYER"
+}
+
+
+###
+GET http://localhost:8080/api/users/bb8bb122-4880-11f0-884f-a27ea41d915c
+Content-Type: application/json
+
+
+### Join a game
+POST localhost:8080/api/games/join
+Content-Type: application/json
+
+{
+  "userId": "7473095e-3679-11f0-9ebf-9e1be4251c6a",
+  "inviteCode": "651210"
+}
+
+### Start a game
+POST http://localhost:8080/api/games/2d32edf4-12a4-4a40-87ac-f65cf2feab60/start
+Content-Type: application/json
+
+
+### Update player status
+POST http://localhost:8080/api/players/d5d780aa-3567-11f0-9b5f-3e494fcdd9c9/updateStatus
+Content-Type: application/json
+
+{
+  "status": "READY",
+  "gameId": "2d32edf4-12a4-4a40-87ac-f65cf2feab60"
+}
+
+
+### Handle game turns
+POST http://localhost:8080/api/games/2d32edf4-12a4-4a40-87ac-f65cf2feab60/turns
+Content-Type: application/json
+
+{
+  "playerId": "7473095e-3679-11f0-9ebf-9e1be4251c6a",
+  "moveTime": 1500,
+  "generatedSequence": ["green", "blue", "blue", "red", "blue", "yellow", "green", "red"],
+  "playedSequence": ["green", "blue", "blue", "red", "blue", "yellow", "green", "blue"]
+}
+
+###
+POST localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "username": "test2",
+  "email": "test2@gmail.com",
+  "password": "test2@gmail.com"
+}
+
+###
+POST localhost:8080/api/objects
+Content-Type: application/json
+
+{
+  "message": "hello world"
+}
+###
+PUT localhost:8080/api/objects/2
+Content-Type: application/json
+
+{
+  "message": "hello world"
+}

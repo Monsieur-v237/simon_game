@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simon Game - Minimal Interface</title>
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+    <div class="text-center mb-8">
+      <img src="simon_favicon.ico" alt="THM Simon Logo" class="mx-auto mb-4 w-24 h-24">
+      <h1 class="text-4xl font-bold text-gray-800 mb-2">THM x Simon Game</h1>
+      <p class="text-lg text-gray-600 italic">Informatik-Projekt SoSe25</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      <!-- Login Card -->
+      <div class="card bg-base-100 shadow-xl fade-in">
+        <div class="card-body">
+          <h2 class="card-title text-2xl mb-6">Login</h2>
+
+          <form id="login-form" class="space-y-4">
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Username</span>
+              </label>
+              <input type="text" id="username" class="input input-bordered w-full" placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Password</span>
+              </label>
+              <input type="password" id="password" class="input input-bordered w-full" placeholder="Enter your password" required>
+            </div>
+
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Controller</span>
+              </label>
+              <select id="controller-select" class="select select-bordered w-full">
+                  <option value="">Select a Controller</option>
+              </select>
+            </div>
+
+            <div class="card-actions justify-between items-center mt-6">
+              <button type="submit" class="btn btn-primary btn-lg">Add player to Lobby</button>
+              <button type="button" id="register-btn" class="btn btn-ghost">Register</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Game Lobby Card -->
+      <div class="card bg-base-100 shadow-xl fade-in">
+        <div class="card-body">
+          <h2 class="card-title text-2xl mb-6">Game Lobby</h2>
+
+          <div class="overflow-x-auto">
+            <table class="table table-zebra w-full">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Player Name</th>
+                  <th>Controller ID</th>
+                  <th>Player Status</th>
+                  <th>Game Round</th>
+                  <th>Total Move Time</th>
+                </tr>
+              </thead>
+              <tbody id="lobby-table-body">
+                <tr>
+                  <td colspan="6" class="text-center text-gray-500">No players in lobby</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-actions justify-center mt-6 space-x-4">
+            <button id="start-game-btn" class="btn btn-success btn-lg">Start Game</button>
+            <button id="show-highscore-btn" class="btn btn-info btn-lg">Show Highscore</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <dialog id="register-modal" class="modal">
+    <div class="modal-box">
+      <form method="dialog">
+        <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+      </form>
+
+      <h3 class="font-bold text-lg mb-4">Register</h3>
+
+      <form id="register-form" class="space-y-4">
+        <div class="form-control">
+          <label class="label">
+            <span class="label-text">Username</span>
+          </label>
+          <input type="text" id="register-username" class="input input-bordered w-full" placeholder="Choose a username" required>
+        </div>
+
+        <div class="form-control">
+          <label class="label">
+            <span class="label-text">Email</span>
+          </label>
+          <input type="email" id="register-email" class="input input-bordered w-full" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-control">
+          <label class="label">
+            <span class="label-text">Password</span>
+          </label>
+          <input type="password" id="register-password" class="input input-bordered w-full" placeholder="Choose a password" required>
+        </div>
+
+        <div class="form-control">
+          <label class="label">
+            <span class="label-text">Repeat Password</span>
+          </label>
+          <input type="password" id="register-repeat-password" class="input input-bordered w-full" placeholder="Repeat your password" required>
+        </div>
+
+        <div class="modal-action">
+          <button type="submit" class="btn btn-primary">Create account</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Highscore Modal -->
+  <dialog id="highscore-modal" class="modal">
+    <div class="modal-box max-w-4xl">
+      <form method="dialog">
+        <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+      </form>
+
+      <h3 class="font-bold text-lg mb-4">Highscore</h3>
+
+      <div class="overflow-x-auto">
+        <table class="table table-zebra w-full">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Name</th>
+              <th>Round</th>
+              <th>Total Move Time</th>
+            </tr>
+          </thead>
+          <tbody id="highscore-table-body">
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Alert Modal -->
+  <dialog id="alert-modal" class="modal">
+    <div class="modal-box">
+      <h3 class="font-bold text-lg mb-4" id="alert-modal-title">Alert</h3>
+      <p id="alert-modal-message" class="py-4"></p>
+      <div class="modal-action">
+        <form method="dialog">
+          <button class="btn btn-primary">OK</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="useApi.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
