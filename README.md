@@ -40,11 +40,6 @@ Das Projekt folgt einer modernen Mikroservice-Architektur:
 - ✅ **Swagger-Dokumentation von REST-APIs**
 - ✅ **Sicherheit gegen SQL-Injection**
 
-- ❌ **Schwierigkeitsgrade und Inaktivitäts-Timeout**
-- ❌ **Spielen gegen einen Bot**
-- ❌ **Teilnahme als Gast**
-- ❌ **Benutzerprofile**
-
 
 ## Datenbankstruktur
 
@@ -136,74 +131,3 @@ Das System besteht aus sechs Hauptkomponenten, die in Docker-Containern ausgefü
 | **Docker** | Version 20.10+ |
 | **Docker Compose** | Version 2.0+ |
 | **Verfügbare Ports** | 80, 81, 443, 1883, 3306, 8080, 8081, 9001 |
-
-### Installation und Ausführung
-
-#### Schritt 1: Repository klonen
-
-```bash
-git clone https://git.thm.de/gen1002-informatik-projekt-sose25/student-project-work/group-38.git
-```
-
-
-#### Schritt 2: Umgebungsvariablen konfigurieren
-Das Projekt verwendet eine `.env`-Datei für die Konfiguration. Die Standardwerte sind bereits konfiguriert:
-
-```dotenv
-# Datenbank-Konfiguration
-DB_USER=user
-DB_PASSWORD=userpassword
-DB_ROOT_PASSWORD=rootpassword
-DB_NAME=simon_game
-DB_HOST=mariadb
-DB_PORT=3306
-# MQTT-Broker-Konfiguration
-MQTT_BROKER_URL=your_mqtt_broker_url
-MQTT_BROKER_PORT=your_mqtt_broker_port
-MQTT_USERNAME=your_mqtt_username
-MQTT_PASSWORD=your_mqtt_password
-MQTT_MESSAGE_PREFIX=your_message_prefix
-```
-
-> **Hinweis**: Passen Sie die MQTT-Konfiguration entsprechend Ihrem externen MQTT-Broker an.
-
-
-#### Schritt 3: Docker-Container starten
-Führen Sie folgenden Befehl im Projektverzeichnis aus:
-```bash
-docker compose up --build --watch
-```
-
-Dieser Befehl:
-- Baut alle notwendigen Docker-Images
-- Startet alle Systemkomponenten
-- Aktiviert das Watch-Modus für automatische Neuerstellung bei Änderungen
-
-
-#### Schritt 4: Installation überprüfen
-Nach erfolgreichem Start sollten alle Container laufen. Überprüfen Sie dies mit:
-```bash
-docker ps
-```
-
-
-Erwartete Container:
-- `mariadb` - Datenbank-Server
-- `java-backend` - REST-API Server
-- `nginx-frontend` - Frontend-Webserver
-- `nginx-web-controller` - Controller-Webserver
-- `phpmyadmin` - Datenbank-Verwaltung
-
-### Systemzugang und Tests
-
-#### Verfügbare URLs
-Nach der Installation sind folgende Services verfügbar:
-
-| Service | URL | Beschreibung |
-|---------|-----|--------------|
-| **Hauptanwendung** | http://localhost:80 | Simon Game Frontend |
-| **Web-Controller** | http://localhost:81 | Webbasierter Spielcontroller |
-| **API-Dokumentation** | http://localhost:8080/swagger-ui | Swagger UI für REST-API |
-| **Datenbankadministration** | http://localhost:8081 | phpMyAdmin Interface |
-| **Backend-API** | http://localhost:8080/api | REST-API Endpunkt |
-
